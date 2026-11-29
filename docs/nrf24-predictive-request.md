@@ -1,9 +1,19 @@
 # NRF24 predictive request (experimental)
 
-Fewer transmissions between the DTU and Hoymiles **HM** inverters (nRF24). Based on OpenDTU v26.3.30.
+Fewer transmissions between the DTU and Hoymiles **HM** inverters (nRF24). Based on OpenDTU **v26.3.30**. OpenDTU v26.11.11 has meanwhile reworked the nRF24 sending (time-based channel hopping, synchronisation
+on the hardware ACK); this branch is **not yet ported** to it.
 
 **Status: experimental.** Measured with a single HM300 at one location. HM600/HM800/HM1200/HM1500, several inverters and control commands
 (power limit, on/off, restart) are **untested**.
+
+## Measured so far (one HM300 that sends no hardware ACK, ESP32-C3, 5 s polling)
+| | Frames per live data request | Failed requests |
+|---|---|---|
+| OpenDTU v26.3.30 | 21.4 | 0 of 259 |
+| OpenDTU v26.11.11 (separate run) | about 12.7 | 0 of 357 |
+| this branch (two runs) | 1.33 and about 1.5 | 0 of 240 and 0 of 358 |
+
+Short runs at one location with a good link; no all-day comparison of the final code yet.
 
 ## What it does
 - An HM inverter listens on one of the channels 3/23/40/61/75 at a time and steps to the next one every ~5.19 ms.
@@ -20,6 +30,11 @@ Note that the separate radio task is active in both cases (build flag `HOY_RADIO
 ## Building
 As usual for OpenDTU, for example `pio run -e generic_esp32` (build the web app first if you change it). Back up your configuration
 before flashing. Tested hardware: classic ESP32 and ESP32-C3. Other targets only compile.
+
+**ESP32-C3 Super Mini:** some of these boards cannot log in to WiFi at full transmit power. This branch contains no setting to lower it.
+
+## How this was made
+The code was developed with the help of an AI assistant (Claude); see the co-author line of the commits.
 
 ## Feedback wanted
 - Inverter model, ESP board, nRF24 module (with or without PA), transmit power level, rough distance
