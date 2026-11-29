@@ -43,6 +43,14 @@
                     </div>
                 </div>
 
+                <InputElement
+                    v-if="dtuConfigList.nrf_enabled"
+                    :label="$t('dtuadmin.NrfPredict')"
+                    v-model="dtuConfigList.nrf_predict"
+                    type="checkbox"
+                    :tooltip="$t('dtuadmin.NrfPredictHint')"
+                />
+
                 <div class="row mb-3" v-if="dtuConfigList.cmt_enabled">
                     <label for="inputCmtPaLevel" class="col-sm-2 col-form-label">
                         {{ $t('dtuadmin.CmtPaLevel') }}

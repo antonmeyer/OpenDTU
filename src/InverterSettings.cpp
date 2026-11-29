@@ -58,6 +58,7 @@ void InverterSettingsClass::init(Scheduler& scheduler)
     // Configure common radio settings
     ESP_LOGI(TAG, "RF: Setting radio PA level...");
     Hoymiles.getRadioNrf()->setPALevel((rf24_pa_dbm_e)config.Dtu.Nrf.PaLevel);
+    Hoymiles.getRadioNrf()->setPredict(config.Dtu.Nrf.Predict);
     Hoymiles.getRadioCmt()->setPALevel(config.Dtu.Cmt.PaLevel);
 
     ESP_LOGI(TAG, "RF: Setting DTU serial...");
@@ -126,7 +127,27 @@ void InverterSettingsClass::settingsLoop()
     }
 }
 
+#ifdef HOY_RADIO_TASK
+// The radio gets a task of its own on the application core: above the web server (async_tcp, priority 10), below the TCP/IP task (18)
+// and the WiFi task (23). It gives up the core after every pass.
+void InverterSettingsClass::radioTask(void*)
+{
+    for (;;) {
+        Hoymiles.loop();
+        vTaskDelay(1);
+    }
+}
+#endif
+
 void InverterSettingsClass::hoyLoop()
 {
+#ifdef HOY_RADIO_TASK
+    // started with the first pass of the scheduler, that is after the complete setup; the scheduler does not call the radio any more
+    if (xTaskCreatePinnedToCore(radioTask, "radio", 8192, nullptr, 15, nullptr, ARDUINO_RUNNING_CORE) == pdPASS) {
+        ESP_LOGI(TAG, "radio processing runs in its own task (priority 15, core %d)", ARDUINO_RUNNING_CORE);
+        _hoyTask.disable();
+        return;
+    }
+#endif
     Hoymiles.loop();
 }

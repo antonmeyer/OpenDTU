@@ -412,6 +412,8 @@
         "Seconds": "Sekunden",
         "NrfPaLevel": "NRF24 Sendeleistung",
         "CmtPaLevel": "CMT2300A Sendeleistung",
+        "NrfPredict": "NRF24 vorhergesagte Anfrage (experimentell)",
+        "NrfPredictHint": "Meist eine einzelne Sendung im vorhergesagten Zeitfenster des Wechselrichters statt 16 Sendungen je Anfrage; bleibt die Antwort aus, folgt ein kurzer geteilter Burst. Nur für HM-Wechselrichter. Ausgeschaltet gilt das bisherige Verhalten.",
         "NrfPaLevelHint": "Verwendet für HM-Wechselrichter. Stelle sicher, dass die Stromversorgung des ESP32-Mikrocontroller stabil genug ist, bevor du die Sendeleistung erhöhst.",
         "CmtPaLevelHint": "Verwendet für HMS/HMT-Wechselrichter. Stelle sicher, dass die Stromversorgung des ESP32-Mikrocontroller stabil genug ist, bevor du die Sendeleistung erhöhst.",
         "CmtCountry": "CMT2300A Region/Land",

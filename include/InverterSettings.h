@@ -14,6 +14,9 @@ public:
 private:
     void settingsLoop();
     void hoyLoop();
+#ifdef HOY_RADIO_TASK
+    static void radioTask(void* arg);
+#endif
 
     Task _settingsTask;
     Task _hoyTask;

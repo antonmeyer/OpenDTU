@@ -139,6 +139,7 @@ struct CONFIG_T {
         uint32_t PollInterval;
         struct {
             uint8_t PaLevel;
+            bool Predict; // predictive request (single transmission in the predicted slot) instead of 16 transmissions
         } Nrf;
         struct {
             int8_t PaLevel;

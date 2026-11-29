@@ -412,6 +412,8 @@
         "Seconds": "Seconds",
         "NrfPaLevel": "NRF24 Transmitting power",
         "CmtPaLevel": "CMT2300A Transmitting power",
+        "NrfPredict": "NRF24 predictive request (experimental)",
+        "NrfPredictHint": "Usually a single transmission in the predicted time slot of the inverter instead of 16 transmissions per request; if there is no answer, a short split burst. Only for HM inverters. When switched off, the previous behaviour applies.",
         "NrfPaLevelHint": "Used for HM-Inverters. Make sure your power supply is stable enough before increasing the transmit power.",
         "CmtPaLevelHint": "Used for HMS/HMT-Inverters. Make sure your power supply is stable enough before increasing the transmit power.",
         "CmtCountry": "CMT2300A Region/Country",

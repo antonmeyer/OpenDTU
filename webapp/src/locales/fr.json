@@ -399,6 +399,8 @@
         "Seconds": "Secondes",
         "NrfPaLevel": "NRF24 Niveau de puissance d'émission",
         "CmtPaLevel": "CMT2300A Niveau de puissance d'émission",
+        "NrfPredict": "Requête prédictive NRF24 (expérimental)",
+        "NrfPredictHint": "En général une seule émission dans le créneau prévu de l'onduleur au lieu de 16 par requête ; sans réponse, une courte salve en deux parties. Uniquement pour les onduleurs HM. Désactivé : comportement précédent.",
         "NrfPaLevelHint": "Used for HM-Inverters. Assurez-vous que votre alimentation est suffisamment stable avant d'augmenter la puissance d'émission.",
         "CmtPaLevelHint": "Used for HMS/HMT-Inverters. Assurez-vous que votre alimentation est suffisamment stable avant d'augmenter la puissance d'émission.",
         "CmtCountry": "CMT2300A Region/Country",

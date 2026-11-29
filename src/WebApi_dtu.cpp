@@ -26,9 +26,11 @@ void WebApiDtuClass::init(AsyncWebServer& server, Scheduler& scheduler)
 
 void WebApiDtuClass::applyDataTaskCb()
 {
+    auto radioLock = Hoymiles.lock();
     // Execute stuff in main thread to avoid busy SPI bus
     auto const& config = Configuration.get();
     Hoymiles.getRadioNrf()->setPALevel((rf24_pa_dbm_e)config.Dtu.Nrf.PaLevel);
+    Hoymiles.getRadioNrf()->setPredict(config.Dtu.Nrf.Predict);
     Hoymiles.getRadioCmt()->setPALevel(config.Dtu.Cmt.PaLevel);
     Hoymiles.getRadioNrf()->setDtuSerial(config.Dtu.Serial);
     Hoymiles.getRadioCmt()->setDtuSerial(config.Dtu.Serial);
@@ -56,6 +58,7 @@ void WebApiDtuClass::onDtuAdminGet(AsyncWebServerRequest* request)
     root["pollinterval"] = config.Dtu.PollInterval;
     root["nrf_enabled"] = Hoymiles.getRadioNrf()->isInitialized();
     root["nrf_palevel"] = config.Dtu.Nrf.PaLevel;
+    root["nrf_predict"] = config.Dtu.Nrf.Predict;
     root["cmt_enabled"] = Hoymiles.getRadioCmt()->isInitialized();
     root["cmt_palevel"] = config.Dtu.Cmt.PaLevel;
     root["cmt_frequency"] = config.Dtu.Cmt.Frequency;
@@ -159,6 +162,7 @@ void WebApiDtuClass::onDtuAdminPost(AsyncWebServerRequest* request)
         config.Dtu.Serial = serial;
         config.Dtu.PollInterval = root["pollinterval"].as<uint32_t>();
         config.Dtu.Nrf.PaLevel = root["nrf_palevel"].as<uint8_t>();
+        config.Dtu.Nrf.Predict = root["nrf_predict"].is<bool>() ? root["nrf_predict"].as<bool>() : false;
         config.Dtu.Cmt.PaLevel = root["cmt_palevel"].as<int8_t>();
         config.Dtu.Cmt.Frequency = root["cmt_frequency"].as<uint32_t>();
         config.Dtu.Cmt.CountryMode = root["cmt_country"].as<CountryModeId_t>();
