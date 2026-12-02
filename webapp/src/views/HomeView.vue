@@ -302,6 +302,14 @@
                                                         <td>{{ $n(inverter.radio_stats.tx_re_request) }}</td>
                                                         <td></td>
                                                     </tr>
+                                                    <tr v-if="inverter.radio_stats.tx_request_asleep !== undefined">
+                                                        <td>
+                                                            {{ $t('home.TxAsleep') }}
+                                                            <BIconInfoCircle v-tooltip :title="$t('home.TxAsleepHint')" />
+                                                        </td>
+                                                        <td>{{ $n(inverter.radio_stats.tx_request_asleep) }}</td>
+                                                        <td></td>
+                                                    </tr>
                                                     <tr>
                                                         <td>
                                                             {{ $t('home.Rssi') }}

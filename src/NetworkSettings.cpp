@@ -111,6 +111,7 @@ void NetworkSettingsClass::NetworkEvent(const WiFiEvent_t event, WiFiEventInfo_t
                 _lastReconnectAttempt = millis();
                 WiFi.disconnect(true, false);
                 WiFi.begin();
+                applyTxPower();
             }
             raiseEvent(network_event::NETWORK_DISCONNECTED);
         }
@@ -340,6 +341,8 @@ void NetworkSettingsClass::applyConfig()
         success = WiFi.begin() != WL_CONNECT_FAILED;
     }
 
+    applyTxPower();
+
     ESP_LOG_LEVEL_LOCAL((success ? ESP_LOG_INFO : ESP_LOG_ERROR), TAG, "Configuring WiFi %s", success ? "done" : "failed");
 
     setStaticIp();
@@ -380,6 +383,15 @@ String NetworkSettingsClass::buildHostname(const String& hostTemplate)
     String prepared = hostTemplate;
     prepared.replace("$id$", chipIdStr);
     return prepared;
+}
+
+void NetworkSettingsClass::applyTxPower()
+{
+    // 0 = driver default; otherwise wifi_power_t (0.25 dBm units). Must be set after WiFi.begin().
+    const uint8_t power = Configuration.get().WiFi.TxPower;
+    if (power != 0) {
+        WiFi.setTxPower(static_cast<wifi_power_t>(power));
+    }
 }
 
 void NetworkSettingsClass::setStaticIp()

@@ -9,6 +9,7 @@ export interface NetworkConfig {
     dns1: string;
     dns2: string;
     aptimeout: number;
+    txpower: number;
     mdnsenabled: boolean;
     syslogenabled: boolean;
     sysloghostname: string;

@@ -92,8 +92,13 @@ void HoymilesRadio::handleReceivedPackage()
 
             } else if (verifyResult == FRAGMENT_ALL_MISSING_TIMEOUT) {
                 ESP_LOGW(TAG, "Nothing received, resend count exeeded");
-                // Statistics: Count RX Fail No Answer
-                if (inv->RadioStats.TxRequestData > 0) {
+                // Statistics: Count RX Fail No Answer (not while the inverter sleeps: no light, no answer, no failure)
+                if (inv->isLikelyAsleep()) {
+                    if (inv->RadioStats.TxRequestData > 0) {
+                        inv->RadioStats.TxRequestData--;
+                    }
+                    inv->RadioStats.TxRequestAsleep++;
+                } else if (inv->RadioStats.TxRequestData > 0) {
                     inv->RadioStats.RxFailNoAnswer++;
                 }
 
@@ -135,6 +140,7 @@ void HoymilesRadio::handleReceivedPackage()
                 if (inv->RadioStats.TxRequestData > 0) {
                     inv->RadioStats.RxSuccess++;
                 }
+                inv->updateLastPower();
 
                 _commandQueue.pop();
                 _busyFlag = false;

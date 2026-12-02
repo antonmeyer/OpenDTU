@@ -52,7 +52,14 @@ void MqttHandleInverterClass::loop()
         MqttSettings.publish(subtopic + "/radio/rx_fail_nothing", String(inv->RadioStats.RxFailNoAnswer));
         MqttSettings.publish(subtopic + "/radio/rx_fail_partial", String(inv->RadioStats.RxFailPartialAnswer));
         MqttSettings.publish(subtopic + "/radio/rx_fail_corrupt", String(inv->RadioStats.RxFailCorruptData));
+        MqttSettings.publish(subtopic + "/radio/tx_request_asleep", String(inv->RadioStats.TxRequestAsleep));
         MqttSettings.publish(subtopic + "/radio/rssi", String(inv->getLastRssi()));
+
+        // learned clock of the inverter (predictive NRF method), to be recorded next to its temperature; only while it is fitted
+        if (inv->GridClock.FitMinutes > 0) {
+            MqttSettings.publish(subtopic + "/radio/nrf_slot_ppm", String(inv->GridClock.SlotPpm, 2));
+            MqttSettings.publish(subtopic + "/radio/nrf_fit_minutes", String(inv->GridClock.FitMinutes, 1));
+        }
 
         if (inv->DevInfo()->getLastUpdate() > 0) {
             // Bootloader Version

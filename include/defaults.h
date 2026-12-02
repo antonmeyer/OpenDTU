@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
 
+#ifndef SERIAL_BAUDRATE
 #define SERIAL_BAUDRATE 115200
+#endif
 
 #define APP_HOSTNAME "OpenDTU-$id$"
 

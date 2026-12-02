@@ -47,7 +47,15 @@ void HoymilesClass::loop()
     _radioNrf->loop();
     _radioCmt->loop();
 
-    if (getNumInverters() == 0 || millis() - _lastPoll <= (_pollInterval * 1000)) {
+    // The predictive method of the NRF radio learns the listening grid of an inverter with short intervals and lengthens them step by
+    // step, the configured interval stays the longest one. Its wish is the spacing per inverter.
+    uint32_t interval = _pollInterval;
+    const uint32_t wanted = _radioNrf->wantedPollInterval();
+    if (wanted > 0 && getNumInverters() > 0) {
+        interval = std::min<uint32_t>(interval, std::max<uint32_t>(5, wanted / getNumInverters()));
+    }
+
+    if (getNumInverters() == 0 || millis() - _lastPoll <= (interval * 1000)) {
         return;
     }
 

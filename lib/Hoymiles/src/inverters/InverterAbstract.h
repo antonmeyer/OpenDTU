@@ -96,7 +96,24 @@ public:
 
         // RX Fail Corrupt Data
         uint32_t RxFailCorruptData;
+
+        // Requests that were not answered while the inverter is asleep (last DC power <= HOY_SLEEP_POWER_W (1.5 W)):
+        // they are neither counted as request nor as failure
+        uint32_t TxRequestAsleep;
     } RadioStats = {};
+
+    // Clock of the inverter as learned by the predictive method of the NRF radio: slot length of its listening grid relative to the
+    // built-in value, and the time the fit covers (0 = nothing fitted). Written by the radio, read for MQTT.
+    struct {
+        float SlotPpm;
+        float FitMinutes;
+    } GridClock = {};
+
+    // DC power (W) at the last successful answer; -1 = not known since boot. Kept over the daily reset of RadioStats.
+    void updateLastPower();
+    // The inverter switches itself off when the sun is gone (the HM300 reports 0.5..1.2 W at the end/beginning of the day). If the last
+    // known power was that low, unanswered requests are expected and are not a radio failure.
+    bool isLikelyAsleep() const;
 
     virtual bool sendStatsRequest() = 0;
     virtual bool sendAlarmLogRequest(const bool force = false) = 0;
@@ -128,6 +145,7 @@ protected:
     HoymilesRadio* _radio;
 
 private:
+    float _lastPowerW = -1;
     serial_u _serial;
     String _serialString;
     char _name[MAX_NAME_LENGTH] = "";

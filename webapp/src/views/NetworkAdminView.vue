@@ -116,6 +116,22 @@
                 </div>
             </CardElement>
 
+            <CardElement :text="$t('networkadmin.WifiTxPower')" textVariant="text-bg-primary" add-space>
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">
+                        {{ $t('networkadmin.WifiTxPower') }}
+                        <BIconInfoCircle v-tooltip :title="$t('networkadmin.WifiTxPowerHint')" />
+                    </label>
+                    <div class="col-sm-10">
+                        <select class="form-select" v-model="networkConfigList.txpower">
+                            <option v-for="p in txPowerList" :key="p.key" :value="p.key">
+                                {{ p.key === 0 ? $t('networkadmin.WifiTxPowerDefault') : p.value + ' dBm' }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+            </CardElement>
+
             <CardElement :text="$t('networkadmin.AdminAp')" textVariant="text-bg-primary" add-space>
                 <InputElement
                     :label="$t('networkadmin.ApTimeout')"
@@ -141,6 +157,7 @@ import InputElement from '@/components/InputElement.vue';
 import type { AlertResponse } from '@/types/AlertResponse';
 import type { NetworkConfig } from '@/types/NetworkConfig';
 import { authHeader, handleResponse } from '@/utils/authentication';
+import { BIconInfoCircle } from 'bootstrap-icons-vue';
 import { defineComponent } from 'vue';
 
 export default defineComponent({
@@ -150,12 +167,28 @@ export default defineComponent({
         CardElement,
         FormFooter,
         InputElement,
+        BIconInfoCircle,
     },
     data() {
         return {
             dataLoading: true,
             networkConfigList: {} as NetworkConfig,
             alert: {} as AlertResponse,
+            // key = wifi_power_t (0.25 dBm units), 0 = driver default
+            txPowerList: [
+                { key: 0, value: '' },
+                { key: 8, value: '2' },
+                { key: 20, value: '5' },
+                { key: 28, value: '7' },
+                { key: 34, value: '8.5' },
+                { key: 44, value: '11' },
+                { key: 52, value: '13' },
+                { key: 60, value: '15' },
+                { key: 68, value: '17' },
+                { key: 74, value: '18.5' },
+                { key: 76, value: '19' },
+                { key: 78, value: '19.5' },
+            ],
         };
     },
     created() {

@@ -43,6 +43,20 @@
                     </div>
                 </div>
 
+                <div class="row mb-3" v-if="dtuConfigList.nrf_enabled">
+                    <label for="inputNrfTxMode" class="col-sm-2 col-form-label">
+                        {{ $t('dtuadmin.NrfTxMode') }}
+                        <BIconInfoCircle v-tooltip :title="$t('dtuadmin.NrfTxModeHint')" />
+                    </label>
+                    <div class="col-sm-10">
+                        <select id="inputNrfTxMode" class="form-select" v-model="dtuConfigList.nrf_txmode">
+                            <option :value="0">{{ $t('dtuadmin.NrfTxModeSlots') }}</option>
+                            <option :value="1">{{ $t('dtuadmin.NrfTxModeBurst') }}</option>
+                            <option :value="2">{{ $t('dtuadmin.NrfTxModePredict') }}</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div class="row mb-3" v-if="dtuConfigList.cmt_enabled">
                     <label for="inputCmtPaLevel" class="col-sm-2 col-form-label">
                         {{ $t('dtuadmin.CmtPaLevel') }}

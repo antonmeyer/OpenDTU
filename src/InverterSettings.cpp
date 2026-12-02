@@ -58,6 +58,7 @@ void InverterSettingsClass::init(Scheduler& scheduler)
     // Configure common radio settings
     ESP_LOGI(TAG, "RF: Setting radio PA level...");
     Hoymiles.getRadioNrf()->setPALevel((rf24_pa_dbm_e)config.Dtu.Nrf.PaLevel);
+    Hoymiles.getRadioNrf()->setTxMode(config.Dtu.Nrf.TxMode);
     Hoymiles.getRadioCmt()->setPALevel(config.Dtu.Cmt.PaLevel);
 
     ESP_LOGI(TAG, "RF: Setting DTU serial...");

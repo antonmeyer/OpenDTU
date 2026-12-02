@@ -76,6 +76,7 @@ void WebApiNetworkClass::onNetworkAdminGet(AsyncWebServerRequest* request)
     root["ssid"] = config.WiFi.Ssid;
     root["password"] = config.WiFi.Password;
     root["aptimeout"] = config.WiFi.ApTimeout;
+    root["txpower"] = config.WiFi.TxPower;
     root["mdnsenabled"] = config.Mdns.Enabled;
     root["syslogenabled"] = config.Syslog.Enabled;
     root["sysloghostname"] = config.Syslog.Hostname;
@@ -223,6 +224,7 @@ void WebApiNetworkClass::onNetworkAdminPost(AsyncWebServerRequest* request)
             config.WiFi.Dhcp = false;
         }
         config.WiFi.ApTimeout = root["aptimeout"].as<uint>();
+        config.WiFi.TxPower = root["txpower"].is<uint>() ? root["txpower"].as<uint>() : 0;
         config.Mdns.Enabled = root["mdnsenabled"].as<bool>();
         config.Syslog.Enabled = root["syslogenabled"].as<bool>();
         strlcpy(config.Syslog.Hostname, root["sysloghostname"].as<String>().c_str(), sizeof(config.Syslog.Hostname));

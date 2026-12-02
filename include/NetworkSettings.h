@@ -62,6 +62,7 @@ private:
     void loop();
     void setHostname();
     void setStaticIp();
+    void applyTxPower();
     void handleMDNS();
     void setupMode();
     void NetworkEvent(const WiFiEvent_t event, WiFiEventInfo_t info);

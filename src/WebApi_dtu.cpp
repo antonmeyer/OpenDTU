@@ -30,6 +30,7 @@ void WebApiDtuClass::applyDataTaskCb()
     // Execute stuff in main thread to avoid busy SPI bus
     auto const& config = Configuration.get();
     Hoymiles.getRadioNrf()->setPALevel((rf24_pa_dbm_e)config.Dtu.Nrf.PaLevel);
+    Hoymiles.getRadioNrf()->setTxMode(config.Dtu.Nrf.TxMode);
     Hoymiles.getRadioNrf()->setDtuSerial(config.Dtu.Serial);
     Hoymiles.getRadioCmt()->setDtuSerial(config.Dtu.Serial);
     // setCountryMode() re-initializes the CMT chip, so frequency and PA level
@@ -55,6 +56,7 @@ void WebApiDtuClass::onDtuAdminGet(AsyncWebServerRequest* request)
     root["pollinterval"] = config.Dtu.PollInterval;
     root["nrf_enabled"] = Hoymiles.getRadioNrf()->isInitialized();
     root["nrf_palevel"] = config.Dtu.Nrf.PaLevel;
+    root["nrf_txmode"] = config.Dtu.Nrf.TxMode;
     root["cmt_enabled"] = Hoymiles.getRadioCmt()->isInitialized();
     root["cmt_palevel"] = config.Dtu.Cmt.PaLevel;
     root["cmt_frequency"] = config.Dtu.Cmt.Frequency;
@@ -158,6 +160,7 @@ void WebApiDtuClass::onDtuAdminPost(AsyncWebServerRequest* request)
         config.Dtu.Serial = serial;
         config.Dtu.PollInterval = root["pollinterval"].as<uint32_t>();
         config.Dtu.Nrf.PaLevel = root["nrf_palevel"].as<uint8_t>();
+        config.Dtu.Nrf.TxMode = std::min<uint8_t>(root["nrf_txmode"] | 0, 2);
         config.Dtu.Cmt.PaLevel = root["cmt_palevel"].as<int8_t>();
         config.Dtu.Cmt.Frequency = root["cmt_frequency"].as<uint32_t>();
         config.Dtu.Cmt.CountryMode = root["cmt_country"].as<CountryModeId_t>();

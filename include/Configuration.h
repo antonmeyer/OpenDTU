@@ -78,6 +78,7 @@ struct CONFIG_T {
         bool Dhcp;
         char Hostname[WIFI_MAX_HOSTNAME_STRLEN + 1];
         uint32_t ApTimeout;
+        uint8_t TxPower; // wifi_power_t in 0.25 dBm units, 0 = driver default
     } WiFi;
 
     struct {
@@ -139,6 +140,7 @@ struct CONFIG_T {
         uint32_t PollInterval;
         struct {
             uint8_t PaLevel;
+            uint8_t TxMode; // 0 = time slots (default), 1 = 16-fold burst, 2 = predictive request with split burst fallback
         } Nrf;
         struct {
             int8_t PaLevel;

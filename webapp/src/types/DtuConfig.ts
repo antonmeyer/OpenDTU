@@ -11,6 +11,7 @@ export interface DtuConfig {
     pollinterval: number;
     nrf_enabled: boolean;
     nrf_palevel: number;
+    nrf_txmode: number;
     cmt_enabled: boolean;
     cmt_palevel: number;
     cmt_frequency: number;

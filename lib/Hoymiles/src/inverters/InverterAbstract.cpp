@@ -336,3 +336,27 @@ void InverterAbstract::resetRadioStats()
 {
     RadioStats = { };
 }
+
+#ifndef HOY_SLEEP_POWER_W
+#define HOY_SLEEP_POWER_W 1.5f
+#endif
+
+void InverterAbstract::updateLastPower()
+{
+    const auto channels = Statistics()->getChannelsByType(TYPE_DC);
+    if (channels.empty()) {
+        return;
+    }
+    float total = 0;
+    for (auto& c : channels) {
+        if (Statistics()->hasChannelFieldValue(TYPE_DC, c, FLD_PDC)) {
+            total += Statistics()->getChannelFieldValue(TYPE_DC, c, FLD_PDC);
+        }
+    }
+    _lastPowerW = total;
+}
+
+bool InverterAbstract::isLikelyAsleep() const
+{
+    return _lastPowerW >= 0 && _lastPowerW <= HOY_SLEEP_POWER_W;
+}
