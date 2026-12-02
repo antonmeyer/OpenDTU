@@ -1,5 +1,11 @@
 # NRF24 predictive request (experimental)
 
+> **Outdated, do not use. The numbers on this page are wrong.** This branch has a bug: `txStandBy(10)` repeats a predicted "single"
+> transmission until 10 ms have passed, so about **6 frames** go out instead of 1. The frame counts of "this branch" below (1.33 and
+> about 1.5) and the statements about single transmissions are therefore wrong.
+> The corrected version, based on OpenDTU v26.11.11, is in the branch
+> [`nrf-predictive-v26.11.11`](https://github.com/antonmeyer/OpenDTU/blob/nrf-predictive-v26.11.11/docs/nrf24-predictive-request.md).
+
 Fewer transmissions between the DTU and Hoymiles **HM** inverters (nRF24). Based on OpenDTU **v26.3.30**. OpenDTU v26.11.11 has meanwhile reworked the nRF24 sending (time-based channel hopping, synchronisation
 on the hardware ACK); this branch is **not yet ported** to it.
 
