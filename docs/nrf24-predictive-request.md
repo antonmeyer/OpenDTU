@@ -67,6 +67,9 @@ of 68 %.
 * One inverter, one location, a few hours of operation with the corrected code. No all-day comparison.
 * **300 s does not work** (with this code): requests after 5 minutes missed the grid. It had moved by several ms, more than the
   remaining error of the slot length explains. Therefore the limit is 120 s.
+* **A start can go wrong.** In 3 of 15 restarts the grid was first placed about 3 ms off; requests then went unanswered for about
+  45 s until the search was repeated. Cause: the DTU missed the first answer packet and took the second one, which arrives after
+  the next search frame, as the answer to that frame. Not fixed yet.
 * Inverter temperatures seen: about 5 to 13 °C.
 * The learned slot length is not stored; after a restart it is learned again.
 * The 7 transmissions of the split burst fit because this HM300 never answered earlier than 11 ms after the frame it heard. Not
@@ -80,7 +83,11 @@ of 68 %.
 
 ## Building
 As usual for OpenDTU, for example `pio run -e generic_esp32` or `pio run -e generic_esp32c3`. Back up your configuration before
-flashing. Tested hardware: classic ESP32 and ESP32-C3. Other targets are untested.
+flashing. The `generic_*` builds need a pin mapping (device profile) for the radio.
+
+Tested hardware: **ESP32-C3**. The `generic_esp32c3` build of this branch was only run briefly (restarts and about 10 minutes of 5 s
+polling); the longer measurement above used the same code with its own build settings. The classic ESP32 build compiles, but the
+predictive method of this branch has **not** been run on a classic ESP32. Other targets are untested.
 
 ## Feedback wanted
 * Inverter model and firmware version, radio hardware/firmware version, ESP board, nRF24 module
