@@ -73,7 +73,8 @@ of 68 %.
 * **Receive timing (3 December 2026).** The receiver now changes to the later answer channel 1.3 ms later. In tracked operation,
   repeated requests for late answers on the earlier channel went down from 38 of 181 to 2 of 37. In 20 restarts the grid was never
   lost. The cause of the start problem is only reduced, not removed: the first packet was still missed in 5 of 20 searches, and 4
-  starts had 1 to 3 unanswered requests.
+  starts had 1 to 3 unanswered requests. These runs used the development build; 20 further restarts of the `generic_esp32c3` build
+  of this branch had no unanswered request, and the first packet was missed in 1 of them.
 * Inverter temperatures seen: about 5 to 13 °C.
 * The learned slot length is not stored; after a restart it is learned again.
 * The 7 transmissions of the split burst fit because this HM300 never answered earlier than 11 ms after the frame it heard. Not
@@ -89,8 +90,8 @@ of 68 %.
 As usual for OpenDTU, for example `pio run -e generic_esp32` or `pio run -e generic_esp32c3`. Back up your configuration before
 flashing. The `generic_*` builds need a pin mapping (device profile) for the radio.
 
-Tested hardware: **ESP32-C3**. The `generic_esp32c3` build of this branch was only run briefly (restarts and about 10 minutes of 5 s
-polling, before the change of the receive timing); the longer measurement above used the same code with its own build settings. The
+Tested hardware: **ESP32-C3**. The `generic_esp32c3` build of this branch was only run for restarts and short stretches of polling;
+the longer measurements above used the same code (before the change of the receive timing) with its own build settings. The
 classic ESP32 build compiles, but the predictive method of this branch has **not** been run on a classic ESP32. Other targets are
 untested.
 
