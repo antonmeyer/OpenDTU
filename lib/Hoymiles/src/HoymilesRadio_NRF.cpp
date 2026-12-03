@@ -37,8 +37,9 @@ static constexpr int64_t PRED_SILENT_US = 10 * 60 * 1000000LL;
 static constexpr int64_t LOG_CLOCK_US = 5 * 60 * 1000000LL; // time between two lines with the learned slot length
 
 // A HM300 starts its answer 11 to 18 ms after the request, on the channel its hopping has reached then: two channels above the request up
-// to about 14.3 ms, three above afterwards (measured on the air). The receiver follows this to catch the first copy.
-static constexpr int64_t ANSWER_STEP_US = 14300;
+// to about 14.3 ms after the END of the request, mostly three above afterwards (measured on the air; the border is not sharp). The receiver
+// follows this to catch the first copy. The times here count from the START of the request, which takes about 1.3 ms until it is sent.
+static constexpr int64_t ANSWER_STEP_US = 15600;
 static constexpr int64_t ANSWER_LISTEN_US = 22000;
 
 // Staggered search: single transmissions on one channel, each two inverter cycles plus a part of a cycle after the previous one, so

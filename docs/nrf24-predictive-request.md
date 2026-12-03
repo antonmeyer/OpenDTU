@@ -67,9 +67,13 @@ of 68 %.
 * One inverter, one location, a few hours of operation with the corrected code. No all-day comparison.
 * **300 s does not work** (with this code): requests after 5 minutes missed the grid. It had moved by several ms, more than the
   remaining error of the slot length explains. Therefore the limit is 120 s.
-* **A start can go wrong.** In 3 of 15 restarts the grid was first placed about 3 ms off; requests then went unanswered for about
-  45 s until the search was repeated. Cause: the DTU missed the first answer packet and took the second one, which arrives after
-  the next search frame, as the answer to that frame. Not fixed yet.
+* **A start can go wrong.** While searching, the DTU can miss the first answer packet and take the second one, which arrives
+  after the next search frame, as the answer to that frame. The grid is then placed wrongly. Before the last change of the receive
+  timing, 3 of 15 restarts stayed unanswered for about 45 s until the search was repeated.
+* **Receive timing (3 December 2026).** The receiver now changes to the later answer channel 1.3 ms later. In tracked operation,
+  repeated requests for late answers on the earlier channel went down from 38 of 181 to 2 of 37. In 20 restarts the grid was never
+  lost. The cause of the start problem is only reduced, not removed: the first packet was still missed in 5 of 20 searches, and 4
+  starts had 1 to 3 unanswered requests.
 * Inverter temperatures seen: about 5 to 13 °C.
 * The learned slot length is not stored; after a restart it is learned again.
 * The 7 transmissions of the split burst fit because this HM300 never answered earlier than 11 ms after the frame it heard. Not
@@ -86,8 +90,9 @@ As usual for OpenDTU, for example `pio run -e generic_esp32` or `pio run -e gene
 flashing. The `generic_*` builds need a pin mapping (device profile) for the radio.
 
 Tested hardware: **ESP32-C3**. The `generic_esp32c3` build of this branch was only run briefly (restarts and about 10 minutes of 5 s
-polling); the longer measurement above used the same code with its own build settings. The classic ESP32 build compiles, but the
-predictive method of this branch has **not** been run on a classic ESP32. Other targets are untested.
+polling, before the change of the receive timing); the longer measurement above used the same code with its own build settings. The
+classic ESP32 build compiles, but the predictive method of this branch has **not** been run on a classic ESP32. Other targets are
+untested.
 
 ## Feedback wanted
 * Inverter model and firmware version, radio hardware/firmware version, ESP board, nRF24 module
